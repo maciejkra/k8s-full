@@ -1,0 +1,10 @@
+# GatewayClass dla Docker Desktop (wbudowany Kubernetes) / K3d.
+# Envoy dostaje Service typu LoadBalancer, który na Docker Desktop od razu
+# odpowiada na localhost:80 — nic więcej nie trzeba.
+# Na Kind użyj zamiast tego gatewayclass-kind.yaml.
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: eg
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller

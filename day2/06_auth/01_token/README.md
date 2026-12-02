@@ -28,6 +28,6 @@ kubectl get pods
 # RBAC
 
 * [RBAC description](https://kubernetes.io/docs/reference/access-authn-authz/authorization/#determine-the-request-verb)
-* [RBAC good practisces](https://kubernetes.io/docs/concepts/security/rbac-good-practices/)
+* [RBAC good practices](https://kubernetes.io/docs/concepts/security/rbac-good-practices/)
 
 

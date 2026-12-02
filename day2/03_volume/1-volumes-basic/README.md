@@ -14,8 +14,6 @@ kubectl apply -f sub-path-overwrite-pod.yaml
 kubectl apply -f sub-path-wo-overwrite-pod.yaml
 ```
 
-Szczegóły i wyjaśnienia: zobacz `../task.md` i `../solution.md`.
-
 ## Linki
 - [Volumes — emptyDir](https://kubernetes.io/docs/concepts/storage/volumes/#emptydir)
 - [Volumes — hostPath](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath)

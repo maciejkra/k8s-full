@@ -1,6 +1,6 @@
 Do this first!
 
-# Create a K8s kluster with kind
+# Create a K8s cluster with kind
 Please change `hostPath` in `kind.yaml` first.
 
 for windows change `hostPath` to `/c/path/to/file`
@@ -26,9 +26,9 @@ Really verbose
 kubectl get pods -v=9
 ```
 
-## Useful stull
+## Useful stuff
 
-Instal konfig plugin and iport configuration
+Install konfig plugin and import configuration
 ```sh
 kubectl krew install konfig
 kubectl konfig import -s <file>

@@ -6,7 +6,7 @@ Zbudować obraz nginx z celowo nieoptymalnego Dockerfile i znaleźć, co poprawi
 ## Prereqs
 - Docker / Rancher Desktop / OrbStack
 
-Zadanie: `task.md` · rozwiązanie: `solution.md`
+Zadanie: `task.md`
 
 ## Linki
 - [Dockerfile reference](https://docs.docker.com/engine/reference/builder/)

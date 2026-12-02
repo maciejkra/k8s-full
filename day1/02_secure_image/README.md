@@ -6,8 +6,6 @@ Porównać obraz standardowy i multi-stage. Zobaczyć redukcję rozmiaru (~900 M
 ## Prereqs
 - [Trivy](https://aquasecurity.github.io/trivy/) (porównanie CVE)
 
-Zadanie: `task.md` · rozwiązanie: `solution.md`
-
 ## Linki
 - [Multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
 - [Distroless images](https://github.com/GoogleContainerTools/distroless)

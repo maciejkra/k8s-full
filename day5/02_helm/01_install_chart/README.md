@@ -1,7 +1,7 @@
 ## Install helm
 [Install helm](https://helm.sh/docs/intro/install/)
 
-Consider setting up [helm completition](https://v3-1-0.helm.sh/docs/helm/helm_completion/)
+Consider setting up [helm completion](https://helm.sh/docs/helm/helm_completion/)
 
 ## Add & search repo
 ```sh
@@ -29,8 +29,10 @@ helm upgrade --install <release> workshop/hello-world -n <namespace> --create-na
 ```
 or 
 ```sh
-helm upgrade --install --atomic <release> workshop/hello-world -n <namespace> --create-namespace
+helm upgrade --install --rollback-on-failure <release> workshop/hello-world -n <namespace> --create-namespace
 ```
+`--rollback-on-failure` (Helm 4; in Helm 3 it was `--atomic`) rolls the release back if the install/upgrade fails. It turns on `--wait` by itself, so Helm waits until the resources are ready.
+
 or just
 ```sh
 helm upgrade --help
@@ -52,11 +54,11 @@ helm get values <release> -n <namespace> # gets information about the release
 ## Customize values and upgrade
 
 ```sh
-helm upgrade --install --atomic <release> workshop/hello-world -n <namespace> --create-namespace --set <key>=<value>
+helm upgrade --install --rollback-on-failure <release> workshop/hello-world -n <namespace> --create-namespace --set <key>=<value>
 ```
 or
 ```sh
-helm upgrade --install --atomic <release> workshop/hello-world -n <namespace> --create-namespace -f <value file>
+helm upgrade --install --rollback-on-failure <release> workshop/hello-world -n <namespace> --create-namespace -f <value file>
 ```
 
 # Task :)
@@ -88,6 +90,6 @@ helm uninstall <release> -n <namespace>
 
 # Useful links
 * [Helm cheat sheet](https://helm.sh/docs/intro/cheatsheet/)
-* [Helm qucikstart guide](https://helm.sh/docs/intro/quickstart/)
+* [Helm quickstart guide](https://helm.sh/docs/intro/quickstart/)
 * [Helm using helm](https://helm.sh/docs/intro/using_helm/)
 * [Helm charts](https://helm.sh/docs/topics/charts/)

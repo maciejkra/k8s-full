@@ -12,7 +12,7 @@ kubectl get pods -l test-label=my-label
 kubectl get pods -l 'test-label in (my-label)'
 ```
 
-Guidlines: https://kubernetes.io/docs/concepts/overview/working-with-objects/common-labels/
+Guidelines: https://kubernetes.io/docs/concepts/overview/working-with-objects/common-labels/
 
 
 # Resources for set based selectors
@@ -20,4 +20,4 @@ Guidlines: https://kubernetes.io/docs/concepts/overview/working-with-objects/com
 - Deployment
 - ReplicaSet
 - DaemonSet
-- StatefullSet
+- StatefulSet

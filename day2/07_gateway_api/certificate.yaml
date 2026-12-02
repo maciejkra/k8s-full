@@ -8,6 +8,6 @@ spec:
     name: letsencrypt-prod
     kind: ClusterIssuer
   dnsNames:
-    - python.<GATEWAY-IP>.nip.io   # ZMIEŃ — publiczny IP Gatewaya (patrz README, krok 4)
+    - python.<GATEWAY-IP>.nip.io   # ZMIEŃ — publiczny IP Gatewaya (patrz extra-letsencrypt-doks.md, krok 1)
   duration: 2160h               # 90 dni
   renewBefore: 360h             # odnowienie 15 dni przed wygaśnięciem

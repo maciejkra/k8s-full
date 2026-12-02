@@ -10,6 +10,6 @@ kubectl get secret my-secret -o yaml
 * https://www.vaultproject.io
 * https://learn.hashicorp.com/tutorials/vault/agent-kubernetes?in=vault/kubernetes
 
-Alternatives to vault apporach:
+Alternatives to vault approach:
 * https://github.com/getsops/sops
 * https://github.com/bitnami-labs/sealed-secrets

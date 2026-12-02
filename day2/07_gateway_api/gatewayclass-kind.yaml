@@ -1,20 +1,15 @@
-# Override TYLKO dla Kind. Docker Desktop / K3d / managed tego NIE potrzebują.
+# GatewayClass dla Kind. Na Docker Desktop / K3d użyj zamiast tego gatewayclass.yaml.
 #
-# Dlaczego: Kind nie ma cloud-providera, więc Service typu LoadBalancer (default
-# Envoy Gateway dataplane'u) wisi w EXTERNAL-IP=<pending> i ruch z hosta go nie dosięga.
-# Patch wymusza:
-#   1) pod Envoy proxy na control-plane (jedyny node z `ingress-ready=true`
-#      i z mapowaniem portów 80/443 na host — patrz day1/04_k8s/kind.yaml)
-#   2) hostPort 80/443 na tym podzie
+# Dlaczego osobny plik: Kind nie ma cloud-providera, więc Service typu LoadBalancer
+# wisiałby w EXTERNAL-IP=<pending>. EnvoyProxy niżej każe Envoy Gateway:
+#   1) postawić pod Envoya na control-plane (jedyny node z `ingress-ready=true`
+#      i z mapowaniem portów 80/443 na hosta — patrz day1/04_k8s/kind.yaml),
+#   2) otworzyć na nim hostPort 80/443.
+# GatewayClass `eg` od razu wskazuje na ten EnvoyProxy (parametersRef).
 #
-# WAŻNE — offset portów: Envoy nasłuchuje na porcie listenera +10000 (jako nie-root
-# nie zbinduje portów <1024). Listener 80 → kontener 10080, listener 443 → kontener 10443.
-# Dlatego hostPort 80 mapujemy na containerPort 10080, a 443 na 10443.
-# Przepływ na Kind: host:80 → node:80 (kind.yaml) → hostPort → Envoy:10080.
-#
-# Po apply (raz, przed pierwszym Gateway) podepnij CR pod GatewayClass `eg`:
-#   kubectl patch gatewayclass eg --type=merge -p \
-#     '{"spec":{"parametersRef":{"group":"gateway.envoyproxy.io","kind":"EnvoyProxy","name":"kind-control-plane","namespace":"envoy-gateway-system"}}}'
+# Offset portów: Envoy nasłuchuje na porcie listenera +10000 (jako nie-root nie
+# zbinduje portów <1024). Listener 80 → kontener 10080, listener 443 → kontener 10443.
+# Przepływ: host:80 → node:80 (kind.yaml) → hostPort → Envoy:10080.
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyProxy
 metadata:
@@ -51,3 +46,15 @@ spec:
                           containerPort: 10443
                           hostPort: 443
                           protocol: TCP
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: eg
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+  parametersRef:
+    group: gateway.envoyproxy.io
+    kind: EnvoyProxy
+    name: kind-control-plane
+    namespace: envoy-gateway-system

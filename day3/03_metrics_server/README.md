@@ -5,21 +5,12 @@ https://github.com/kubernetes-sigs/metrics-server
 kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
 ```
 
-kubectl edit deployment metrics-server -n kube-system
-
-```yml
-    command:
-    - /metrics-server 
-    - --kubelet-preferred-address-types=InternalIP
-    - --kubelet-insecure-tls
-    - --secure-port=4443
-    - --cert-dir=/tmp
-```
-
-# Minikube
+Na Kind / Docker Desktop kubelet ma certyfikat self-signed, więc metrics-server nie wstanie
+(`x509: cannot validate certificate`). Dodaj mu flagę `--kubelet-insecure-tls`:
 
 ```sh
-minikube addons list
-minikube addons enable metrics-server
+kubectl -n kube-system patch deployment metrics-server --type=json \
+  -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+kubectl -n kube-system rollout status deployment/metrics-server
+kubectl top nodes
 ```
-

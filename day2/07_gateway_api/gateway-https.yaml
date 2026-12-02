@@ -1,13 +1,10 @@
-# Gateway dla Część 5 (TLS) — dorzuca listener HTTPS:443 obok HTTP:80.
-# Aplikuj DOPIERO gdy Secret `app-tls` istnieje (cert-manager Certificate flow):
-#   kubectl apply -f cluster-issuer-letsencrypt.yaml
-#   kubectl apply -f certificate.yaml
-#   kubectl wait --for=condition=Ready certificate/app-tls --timeout=5m
-#   kubectl apply -f gateway-https.yaml   # ← tu
+# Gateway z listenerem HTTPS:443 obok HTTP:80 (ta sama nazwa co w gateway-http.yaml —
+# apply nadpisze). Aplikuj DOPIERO gdy istnieje Secret `app-tls` — w README
+# tworzymy go openssl-em (sekcja „TLS self-signed”).
 #
 # Bez Secret-u listener `https` zostaje Invalid (Reason: InvalidCertificateRef)
-# i Gateway top-level PROGRAMMED=False — mylące, wygląda jakby HTTP nie działał.
-# Dlatego Część 1-4 używają gateway-http.yaml (tylko HTTP).
+# i Gateway PROGRAMMED=False — mylące, wygląda jakby HTTP nie działał.
+# Dlatego na co dzień używamy gateway-http.yaml (tylko HTTP).
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:

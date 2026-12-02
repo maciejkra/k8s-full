@@ -1,23 +1,25 @@
 # Useful links
-[Debuging templates](https://helm.sh/docs/chart_template_guide/debugging/)
+[Debugging templates](https://helm.sh/docs/chart_template_guide/debugging/)
 
 ## task
 
 ### First Part
-Create a chart with the Python app in the `./app` folder where you will be able to modify such parameters:
+Create a chart for the Python app. As the base use your solution of the deployment task from day 1 (`day1/11_deployment/solution/`). The missing resources (ConfigMap, CronJob, PVC) add yourself - you did them on day 2.
+
+In the chart you should be able to modify such parameters:
 
 * in config map
   * `LOG_LEVEL`
 * in cronjob
   * `schedule`
-*  in ingress
-   *  `ingressClassName`
-   *  `host`
+*  in HTTPRoute (Gateway API, see `day2/07_gateway_api`)
+   *  `parentRefs` - Gateway name (`training-gateway`)
+   *  `hostnames`
 * in python-deployment
   * `replicas`
   * image
-    * `image` (seperate values)
-    * `tag` (seperate values)
+    * `image` (separate values)
+    * `tag` (separate values)
   * resources
     * requests
       * `cpu`
@@ -29,15 +31,15 @@ Create a chart with the Python app in the `./app` folder where you will be able 
   * `storageClassName` - only if defined in the values (if/with)
 
 
-After completion lunch the chart - it should still be working :)
+After completion launch the chart - it should still be working :)
 
 ```sh
-curl python.127.0.0.1.nip.io/api/v1/info #to get the counter
-curl -XPOST python.127.0.0.1.nip.io/api/v1/info #to increase the counter
+curl python.127-0-0-1.nip.io/api/v1/info #to get the counter
+curl -XPOST python.127-0-0-1.nip.io/api/v1/info #to increase the counter
 ```
 
 ### Second Part
-Create a separate value file (different host in ingress) and launch it in different namespace it should still be working.
+Create a separate value file (different hostname in HTTPRoute) and launch it in different namespace it should still be working.
 
 ### Third Part
 Add a value where:

@@ -26,6 +26,6 @@ spec:
       #  effect: "NoSchedule"
       containers:
       - name: python-container
-        image: krajewskim/python-api:redis
+        image: krajewskim/python-api:new
         ports:
           - containerPort: 5002

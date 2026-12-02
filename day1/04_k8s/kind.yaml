@@ -9,7 +9,7 @@ nodes:
       kubeletExtraArgs:
         node-labels: "ingress-ready=true"
   # Kind nie ma cloud-providera, więc dataplane Envoy wystawiamy przez hostPort
-  # na control-plane (patrz day2/07_gateway_api/envoyproxy-kind.yaml).
+  # na control-plane (patrz day2/07_gateway_api/gatewayclass-kind.yaml).
   extraPortMappings:
   - containerPort: 80
     hostPort: 80

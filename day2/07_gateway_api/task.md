@@ -2,7 +2,7 @@
 
 Wystaw aplikację python-api (z D1/11) przez Gateway API pod adresem `api.127-0-0-1.nip.io`.
 
-Prereq: Envoy Gateway zainstalowany — patrz `README.md` → „Setup Envoy Gateway".
+Prereq: Envoy Gateway zainstalowany — patrz `README.md` → „1. Instalacja".
 
 1. Upewnij się, że Gateway `training-gateway` istnieje i jest `PROGRAMMED=True`
    (`kubectl apply -f gateway-http.yaml`).

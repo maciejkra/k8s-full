@@ -1,4 +1,4 @@
-FROM python:3-slim-stretch
+FROM python:3.13-slim
 
 WORKDIR /usr/src/app
 

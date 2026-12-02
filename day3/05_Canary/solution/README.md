@@ -62,7 +62,7 @@ kubectl patch httproute canary-task --type=json -p='[
 ]'
 ```
 
-W produkcji **Argo Rollouts** / **Flagger** robią to automatycznie — monitorują SLO (error rate, latency) między krokami i rolllują wstecz przy przekroczeniu progu.
+W produkcji **Argo Rollouts** / **Flagger** robią to automatycznie — monitorują SLO (error rate, latency) między krokami i rollują wstecz przy przekroczeniu progu.
 
 ## Header-based routing (preview)
 

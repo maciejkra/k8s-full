@@ -81,6 +81,6 @@ kubectl apply -f inject-pod.yaml
 ```
 Enter the new pod and check this path `/vault/secrets/database-config.txt`
 
-# Alternatives to vault apporach:
+# Alternatives to vault approach:
 * https://github.com/getsops/sops
 * https://github.com/bitnami-labs/sealed-secrets

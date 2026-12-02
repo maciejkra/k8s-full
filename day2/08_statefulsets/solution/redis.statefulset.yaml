@@ -8,7 +8,10 @@ metadata:
   labels:
     szkolenie: k8s
 spec:
-  serviceName: redis-servcie      # Service z D1/11
+  # Service z D1/11. To zwykły Service (z ClusterIP), nie headless — python łączy się
+  # przez niego jak wcześniej, ale per-Pod DNS (redis-0.redis-servcie) NIE powstanie.
+  # Do per-Pod DNS potrzebny jest Service z `clusterIP: None` (jak w nginx.statefulset.yaml).
+  serviceName: redis-servcie
   replicas: 1
   selector:
     matchLabels:

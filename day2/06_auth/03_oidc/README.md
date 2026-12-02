@@ -9,7 +9,7 @@ kubectl oidc-login setup \
   --oidc-extra-scope=email
 ```
 
-Lunch Kind
+Launch Kind
 ```sh
 kind create cluster --config ./kind.yaml --name workshop
 ```
